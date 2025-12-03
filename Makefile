@@ -1,0 +1,45 @@
+### VARIABLES ###
+JC = javac
+
+ifeq ($(OS),Windows_NT)
+	SEP = ;
+else
+	SEP = :
+endif
+
+JCFLAGS = -encoding UTF-8 -implicit:none -d build -cp "build" -sourcepath "src"
+JVM = java
+
+JVMFLAGS = -cp "build"
+
+
+PACKAGE_NAME = fr.iutfbleau.PIF.
+BUILD_PATH = build/fr/iutfbleau/PIF/
+
+### REGLES ESSENTIELLES ###
+${BUILD_PATH}Main.class : src/Main.java ${BUILD_PATH}TableDeFrequences.class
+	${JC} ${JCFLAGS} src/Main.java
+
+${BUILD_PATH}TableDeFrequences.class : src/TableDeFrequences.java
+	${JC} ${JCFLAGS} src/TableDeFrequences.java
+
+
+### REGLES OPTIONNELLES ###
+run : ${BUILD_PATH}Main.class
+	${JVM} ${JVMFLAGS} ${PACKAGE_NAME}Main res/image.bin
+
+clean :
+	-rm -r build/fr/iutfbleau/PIF/*.class
+
+mrproper : clean
+	-rm -r build/fr/iutfbleau/PIF/Main.class
+
+javadoc :
+	mkdir javadoc
+	javadoc -d javadoc/ src/*
+
+cleanjavadoc :
+	rm -r javadoc
+
+### BUTS FACTICES ###
+.PHONY : run clean mrproper javadoc cleanjavadoc
