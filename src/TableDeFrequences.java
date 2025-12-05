@@ -6,9 +6,11 @@ import java.util.Arrays;
 
 public class TableDeFrequences {
 
+
 	private int[] frequencesRouge;
 	private int[] frequencesVert;
 	private int[] frequencesBleu;
+
 
 	public TableDeFrequences() {
 		this.frequencesRouge = new int[256];
@@ -19,6 +21,7 @@ public class TableDeFrequences {
 		Arrays.fill(this.frequencesVert, 0);
 		Arrays.fill(this.frequencesBleu, 0);
 	}
+	
 
 	public TableDeFrequences(String nomFichier) {
 		this.frequencesRouge = new int[256];
