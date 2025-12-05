@@ -100,4 +100,17 @@ public class TableDeFrequences {
 
 		return aRenvoyer;
 	}
+
+
+	public int[] getTableDeFrequencesRouge() {
+		return this.frequencesRouge;
+	}
+
+	public int[] getTableDeFrequencesVert() {
+		return this.frequencesVert;
+	}
+
+	public int[] getTableDeFrequencesBleu() {
+		return this.frequencesBleu;
+	}
 }
