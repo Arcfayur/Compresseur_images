@@ -17,11 +17,20 @@ PACKAGE_NAME = fr.iutfbleau.PIF.
 BUILD_PATH = build/fr/iutfbleau/PIF/
 
 ### REGLES ESSENTIELLES ###
-${BUILD_PATH}Main.class : src/Main.java ${BUILD_PATH}TableDeFrequences.class
+${BUILD_PATH}Main.class : src/Main.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class
 	${JC} ${JCFLAGS} src/Main.java
 
 ${BUILD_PATH}TableDeFrequences.class : src/TableDeFrequences.java
 	${JC} ${JCFLAGS} src/TableDeFrequences.java
+
+${BUILD_PATH}FilesDePriorite.class : src/FilesDePriorite.java ${BUILD_PATH}TableDeFrequences.class ${BUILD_PATH}Noeud.class
+	${JC} ${JCFLAGS} src/FilesDePriorite.java
+
+${BUILD_PATH}Noeud.class : src/Noeud.java
+	${JC} ${JCFLAGS} src/Noeud.java
+
+${BUILD_PATH}ArbreDeHuffman.class : src/ArbreDeHuffman.java ${BUILD_PATH}FilesDePriorite.class
+	${JC} ${JCFLAGS} src/ArbreDeHuffman.java
 
 
 ### REGLES OPTIONNELLES ###

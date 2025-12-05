@@ -1,9 +1,11 @@
 package fr.iutfbleau.PIF;
 
 public class Main {
-	public static void main(String[] args) {
-		TableDeFrequences table = new TableDeFrequences(args[0]);
 
-		System.out.println(table);
+	public static void main(String[] args) {
+		FilesDePriorite files = new FilesDePriorite(args[0]);
+
+		ArbreDeHuffman arbreRouge = new ArbreDeHuffman(files.getQueueRouge());
 	}
+
 }

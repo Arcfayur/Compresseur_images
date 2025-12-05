@@ -106,11 +106,15 @@ public class TableDeFrequences {
 		return this.frequencesRouge;
 	}
 
+
 	public int[] getTableDeFrequencesVert() {
 		return this.frequencesVert;
 	}
 
+
 	public int[] getTableDeFrequencesBleu() {
 		return this.frequencesBleu;
 	}
+
+	
 }

@@ -1,0 +1,50 @@
+package fr.iutfbleau.PIF;
+import java.util.Queue;
+import java.util.PriorityQueue;
+import java.util.Arrays;
+
+public class FilesDePriorite {
+	
+	private PriorityQueue<Noeud> queueRouge;
+	private PriorityQueue<Noeud> queueVert;
+	private PriorityQueue<Noeud> queueBleu;
+
+
+	public FilesDePriorite(String nomFichier) {
+
+		TableDeFrequences table = new TableDeFrequences(nomFichier);
+
+		this.queueRouge = creerFileDePriorite(table.getTableDeFrequencesRouge());
+		this.queueVert = creerFileDePriorite(table.getTableDeFrequencesVert());
+		this.queueBleu = creerFileDePriorite(table.getTableDeFrequencesBleu());
+
+	}
+
+
+	private PriorityQueue creerFileDePriorite(int[] tableDeFrequences) {
+		PriorityQueue fileDePriorite = new PriorityQueue<Noeud>();
+
+		for (int i = 0; i != tableDeFrequences.length; i++) {
+			fileDePriorite.add(new Noeud(i, tableDeFrequences[i]));
+		}
+
+		return fileDePriorite;
+	}
+
+
+	public PriorityQueue<Noeud> getQueueRouge() {
+		return this.queueRouge;
+	}
+
+
+	public PriorityQueue<Noeud> getQueueVert() {
+		return this.queueVert;
+	}
+
+
+	public PriorityQueue<Noeud> getQueueBleu() {
+		return this.queueBleu;
+	}
+
+
+}
