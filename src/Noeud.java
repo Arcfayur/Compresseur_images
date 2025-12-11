@@ -41,7 +41,7 @@ public class Noeud implements Comparable<Noeud> {
 	}
 
 
-	public int getValeur() {
+	public Integer getValeur() {
 		return this.valeur;
 	}
 

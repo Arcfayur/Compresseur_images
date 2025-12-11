@@ -9,24 +9,21 @@ public class ArbreDeHuffman {
 	private Noeud racine;
 
 
-	public ArbreDeHuffman(PriorityQueue fileDePriorite) {
+	public ArbreDeHuffman(PriorityQueue<Noeud> fileDePriorite) {
 
-		Noeud n1 = (Noeud) fileDePriorite.poll();
-		Noeud n2 = (Noeud) fileDePriorite.poll();
+		while (fileDePriorite.size() > 1) {
+			Noeud n1 = fileDePriorite.poll();
+			Noeud n2 = fileDePriorite.poll();
 
-		while (n2 != null) {
 			Noeud noeudSomme = new Noeud(n1.getFrequence() + n2.getFrequence());
 
-			noeudSomme.setFilsDroit(n1);
-			noeudSomme.setFilsGauche(n2);
+			noeudSomme.setFilsGauche(n1);
+			noeudSomme.setFilsDroit(n2);
 
 			fileDePriorite.add(noeudSomme);
-
-			n1 = (Noeud) fileDePriorite.poll();
-			n2 = (Noeud) fileDePriorite.poll();
 		}
 
-		this.racine = n1;
+		this.racine = fileDePriorite.poll();
 
 	}
 
