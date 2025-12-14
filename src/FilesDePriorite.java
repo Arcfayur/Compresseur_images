@@ -21,8 +21,8 @@ public class FilesDePriorite {
 	}
 
 
-	private PriorityQueue creerFileDePriorite(int[] tableDeFrequences) {
-		PriorityQueue fileDePriorite = new PriorityQueue<Noeud>();
+	private PriorityQueue<Noeud> creerFileDePriorite(int[] tableDeFrequences) {
+		PriorityQueue<Noeud> fileDePriorite = new PriorityQueue<>();
 
 		for (int i = 0; i != tableDeFrequences.length; i++) {
 			if (tableDeFrequences[i] > 0) {
