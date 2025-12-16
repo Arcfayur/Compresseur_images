@@ -34,5 +34,9 @@ public class TableDeCodes {
 		}
 	}
 
+	public Map<Integer, String> getTable() {
+		return this.table;
+	}
+
 
 }

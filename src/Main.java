@@ -6,6 +6,7 @@ public class Main {
 		FilesDePriorite files = new FilesDePriorite(args[0]);
 		ArbreDeHuffman arbreRouge = new ArbreDeHuffman(files.getQueueRouge());
 		TableDeCodes tableRouge = new TableDeCodes(arbreRouge);
+		TableDeCodesCanonique tableRougeCanonique = new TableDeCodesCanonique(tableRouge);
 	}
 
 }
