@@ -2,6 +2,7 @@ package fr.iutfbleau.PIF;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class TableDeCodesCanonique {
 
@@ -20,7 +21,8 @@ public class TableDeCodesCanonique {
 			i++;
 		}
 
-		this.triParLongueurCode();
+		this.trier();
+
 		for (EntreeDeTableCanonique entree : this.tableCanonique) {
 			System.out.println(entree.toString());
 		}
@@ -45,8 +47,26 @@ public class TableDeCodesCanonique {
 	}
 
 	private void triParValeur() {
-		// Conserve le tri fait par longueur de code
+		// On stocke les indices du tableau à partir desquels la longueur du code augmente
 		List<Integer> indices = new ArrayList<>();	
+		indices.add(0);
+		int tailleCodeActuelle = this.tableCanonique[0].getCode().length();
+		for (int i = 0; i != this.tableCanonique.length; i++) {
+			if (this.tableCanonique[i].getCode().length() > tailleCodeActuelle) {
+				tailleCodeActuelle = this.tableCanonique[i].getCode().length();
+				indices.add(i);
+			}
+
+		}
+
+		for (int i = 0; i != indices.size()-1; i++) {
+			Arrays.sort(this.tableCanonique, indices.get(i), indices.get(i+1));
+		}
+	}
+
+	private void trier() {
+		this.triParLongueurCode();
+		this.triParValeur();
 	}
 
 }

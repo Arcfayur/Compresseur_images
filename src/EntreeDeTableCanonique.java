@@ -1,7 +1,7 @@
 package fr.iutfbleau.PIF;
 
 
-public class EntreeDeTableCanonique {
+public class EntreeDeTableCanonique implements Comparable<EntreeDeTableCanonique> {
 
 
 	private int valeur;
@@ -13,6 +13,18 @@ public class EntreeDeTableCanonique {
 		this.code = code;
 	}
 
+	@Override
+	public int compareTo(EntreeDeTableCanonique deuxiemeEntree) {
+		if (this.getValeur() < deuxiemeEntree.getValeur()) {
+			return -1;
+		}
+		if (this.getValeur() == deuxiemeEntree.getValeur()) {
+			return 0;
+		}
+		else {
+			return 1;
+		}
+	}
 
 	public int getValeur() {
 		return this.valeur;
