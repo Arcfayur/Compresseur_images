@@ -62,11 +62,11 @@ public class TableDeCodesCanonique {
 		for (int i = 0; i != indices.size()-1; i++) {
 			Arrays.sort(this.tableCanonique, indices.get(i), indices.get(i+1));
 		}
+		Arrays.sort(this.tableCanonique, indices.get(indices.size()-1), this.tableCanonique.length);
 	}
 
 	private void trier() {
 		this.triParLongueurCode();
 		this.triParValeur();
 	}
-
 }
