@@ -34,6 +34,14 @@ public class EntreeDeTableCanonique implements Comparable<EntreeDeTableCanonique
 		return this.code;
 	}
 
+	public void setValeur(int valeur) {
+		this.valeur = valeur;
+	} 
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
 	public String toString() {
 		return this.valeur + " : " + this.code;
 	}
