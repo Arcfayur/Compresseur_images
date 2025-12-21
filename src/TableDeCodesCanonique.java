@@ -72,27 +72,28 @@ public class TableDeCodesCanonique {
 	}
 
 	private void affecterNouveauxCodes() {
-		String[] nouveauxCodes = new String[this.tableCanonique.length];
-		int[] taillesCodes = new int[this.tableCanonique.length];
-		
-		for (int i = 0; i != taillesCodes.length; i++) {
-			taillesCodes[i] = this.tableCanonique[i].getCode().length();
-		}
+		int code = 0;
+		int longueurPrecedente = this.tableCanonique[0].getCode().length();
 
-		int codePrecedent = 0;
+		for (int i = 0; i < this.tableCanonique.length; i++) {
+			int longueurActuelle = this.tableCanonique[i].getCode().length();
 
-		for (int i = 0; i != nouveauxCodes.length; i++) {
-			nouveauxCodes[i] = Integer.toBinaryString(codePrecedent);
-			for (int j = 0; j < (taillesCodes[i] - nouveauxCodes[i].length()); j++) {
-				nouveauxCodes[i] = "0" + nouveauxCodes[i];
+			code <<= (longueurActuelle - longueurPrecedente);
+
+			String binaire = Integer.toBinaryString(code);
+
+			while (binaire.length() < longueurActuelle) {
+				binaire = "0" + binaire;
 			}
-			codePrecedent = Integer.parseInt(nouveauxCodes[i], 2) + 1;
-		}
 
-		for (int i = 0; i != this.tableCanonique.length; i++) {
-			this.tableCanonique[i].setCode(nouveauxCodes[i]);
+			this.tableCanonique[i].setCode(binaire);
+
+			code++;
+			longueurPrecedente = longueurActuelle;
 		}
 	}
 
 
+
 }
+
