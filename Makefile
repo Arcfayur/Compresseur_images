@@ -17,8 +17,8 @@ PACKAGE_NAME = fr.iutfbleau.PIF.
 BUILD_PATH = build/fr/iutfbleau/PIF/
 
 ### REGLES ESSENTIELLES ###
-${BUILD_PATH}Main.class : src/Main.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
-	${JC} ${JCFLAGS} src/Main.java
+${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}CreateurFichierPIF.class 
+	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
 	@echo "Pour lancer le convertisseur :"
 	@echo "    - make convert                               (créer l'archive .jar du convertisseur)"
@@ -51,10 +51,12 @@ ${BUILD_PATH}TableDeCodesCanonique.class : src/TableDeCodesCanonique.java ${BUIL
 ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 	${JC} ${JCFLAGS} src/EntreeDeTableCanonique.java	
 
+${BUILD_PATH}CreateurFichierPIF.class : src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+	${JC} ${JCFLAGS} src/CreateurFichierPIF.java
 
 ### REGLES OPTIONNELLES ###
-convert: ${BUILD_PATH}Main.class
-	echo "Main-Class: fr.iutfbleau.PIF.Main" > MANIFEST.MF
+convert: ${BUILD_PATH}MainConvertisseur.class
+	echo "Main-Class: fr.iutfbleau.PIF.MainConvertisseur" > MANIFEST.MF
 	jar cvfm ConvertisseurPIF.jar MANIFEST.MF -C build .
 	rm MANIFEST.MF
 
@@ -65,7 +67,7 @@ cleanjar:
 	-rm *.jar
 
 mrproper : clean
-	-rm -r build/fr/iutfbleau/PIF/Main.class
+	-rm -r build/fr/iutfbleau/PIF/Main*.class
 
 javadoc :
 	mkdir javadoc
