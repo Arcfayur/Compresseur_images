@@ -19,6 +19,16 @@ BUILD_PATH = build/fr/iutfbleau/PIF/
 ### REGLES ESSENTIELLES ###
 ${BUILD_PATH}Main.class : src/Main.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/Main.java
+	@echo "Fichiers compilés."
+	@echo "Pour lancer le convertisseur :"
+	@echo "    - make convert                               (créer l'archive .jar du convertisseur)"
+	@echo "    - java -jar ConvertisseurPIF.jar             (exécuter l'archive .jar du convertisseur)"
+	@echo "    - java -jar ConvertisseurPIF.jar <fichier>   (exécuter l'archive .jar du convertisseur avec un fichier passé en argument)"
+	@echo ""
+	@echo "Pour lancer le visualisateur :" 
+	@echo "    - make visualize                              (créer l'archive .jar du visualisateur)"
+	@echo "    - java -jar VisualisateurPIF.jar              (exécuter l'archive .jar du visualisateur)"
+	@echo "    - java -jar VisualisateurPIF.jar <fichier>    (exécuter l'archive .jar du visualisateur avec un fichier passé en argument)"
 
 ${BUILD_PATH}TableDeFrequences.class : src/TableDeFrequences.java
 	${JC} ${JCFLAGS} src/TableDeFrequences.java
@@ -43,11 +53,16 @@ ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 
 
 ### REGLES OPTIONNELLES ###
-run : ${BUILD_PATH}Main.class
-	${JVM} ${JVMFLAGS} ${PACKAGE_NAME}Main res/image.bin
+convert: ${BUILD_PATH}Main.class
+	echo "Main-Class: fr.iutfbleau.PIF.Main" > MANIFEST.MF
+	jar cvfm ConvertisseurPIF.jar MANIFEST.MF -C build .
+	rm MANIFEST.MF
 
 clean :
 	-rm -r build/fr/iutfbleau/PIF/*.class
+
+cleanjar:
+	-rm *.jar
 
 mrproper : clean
 	-rm -r build/fr/iutfbleau/PIF/Main.class
@@ -60,4 +75,4 @@ cleanjavadoc :
 	rm -r javadoc
 
 ### BUTS FACTICES ###
-.PHONY : run clean mrproper javadoc cleanjavadoc
+.PHONY : convert cleanjar clean mrproper javadoc cleanjavadoc
