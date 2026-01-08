@@ -2,6 +2,7 @@ package fr.iutfbleau.PIF;
 import java.util.Queue;
 import java.util.PriorityQueue;
 import java.util.Arrays;
+import java.awt.image.BufferedImage;
 
 public class FilesDePriorite {
 	
@@ -10,9 +11,11 @@ public class FilesDePriorite {
 	private PriorityQueue<Noeud> queueBleu;
 
 
-	public FilesDePriorite(String nomFichier) {
+	public FilesDePriorite(BufferedImage image) {
 
-		TableDeFrequences table = new TableDeFrequences(nomFichier);
+		TableDeFrequences table = new TableDeFrequences(image);
+
+		System.out.println(table);
 
 		this.queueRouge = creerFileDePriorite(table.getTableDeFrequencesRouge());
 		this.queueVert = creerFileDePriorite(table.getTableDeFrequencesVert());

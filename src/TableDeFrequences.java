@@ -1,7 +1,7 @@
 package fr.iutfbleau.PIF;
-import java.awt.*;
-import java.io.*;
 import java.util.Arrays;
+import java.awt.Color;
+import java.awt.image.BufferedImage;
 
 
 public class TableDeFrequences {
@@ -23,7 +23,7 @@ public class TableDeFrequences {
 	}
 	
 
-	public TableDeFrequences(String nomFichier) {
+	public TableDeFrequences(BufferedImage image) {
 		this.frequencesRouge = new int[256];
 		this.frequencesVert = new int[256];
 		this.frequencesBleu = new int[256];
@@ -32,33 +32,16 @@ public class TableDeFrequences {
 		Arrays.fill(this.frequencesVert, 0);
 		Arrays.fill(this.frequencesBleu, 0);
 
-		try {
-			int r,g,b;
-			FileInputStream fichier = new FileInputStream(nomFichier);
+		int longueurImage = image.getWidth();
+		int hauteurImage = image.getHeight();
 
-			while(fichier.available() >= 3) {
-				try {
-
-					r = fichier.read();
-					g = fichier.read();
-					b = fichier.read();
-
-					this.frequencesRouge[r]++;
-					this.frequencesVert[g]++;
-					this.frequencesBleu[b]++;
-
-				} catch (IOException e2) {
-					System.out.println("Erreur d'accès");
-				}
+		for (int i = 0; i != longueurImage; i++) {
+			for (int j = 0; j != hauteurImage; j++) {
+				Color couleurPixel = new Color(image.getRGB(i, j));
+				this.frequencesRouge[couleurPixel.getRed()]++;
+				this.frequencesVert[couleurPixel.getGreen()]++;
+				this.frequencesBleu[couleurPixel.getBlue()]++;
 			}
-
-			try {
-				fichier.close();
-			} catch (IOException e3) {
-				System.out.println("Erreur de fermeture");
-			}
-		} catch (IOException e1) {
-			System.out.println("Erreur d'ouverture");
 		}
 	}
 

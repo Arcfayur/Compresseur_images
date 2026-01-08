@@ -3,12 +3,18 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import javax.swing.JFileChooser;
+import java.io.FileOutputStream;
+import java.io.DataOutputStream;
+
 
 public class CreateurFichierPIF {
 
     public static void creerFichierPIF(String nomFichier) {
+
+        BufferedImage image = null;
         try {
-            BufferedImage image = ImageIO.read(new File(nomFichier));
+            image = ImageIO.read(new File(nomFichier));
             if (image == null) {
                 System.err.println("Format d'image non supporté.");
                 System.exit(1);
@@ -18,7 +24,7 @@ public class CreateurFichierPIF {
             System.exit(1);
         }
 
-        FilesDePriorite files = new FilesDePriorite(nomFichier);
+        FilesDePriorite files = new FilesDePriorite(image);
 
 		ArbreDeHuffman arbreRouge = new ArbreDeHuffman(files.getQueueRouge());
         ArbreDeHuffman arbreVert = new ArbreDeHuffman(files.getQueueVert());
@@ -33,9 +39,38 @@ public class CreateurFichierPIF {
         TableDeCodesCanonique tableBleuCanonique = new TableDeCodesCanonique(tableBleu);
 
         System.out.println("Tables canoniques finies");
+        System.out.println("Création du fichier");
+
+        try {
+            File fichier = new File(nomFichier);
+            DataOutputStream flux = new DataOutputStream(new FileOutputStream(fichier.getName().split("\\.")[0] + ".pif"));
+
+            try {
+                flux.writeInt(image.getWidth());
+                flux.writeInt(image.getHeight());
+            } catch (IOException e2) {
+                System.err.println("Erreur d'écriture du fichier.");
+            }
+
+            try {
+                flux.close();
+            } catch (IOException e3) {
+                System.err.println("Erreur de fermeture du fichier.");
+            }
+
+        } catch (IOException e) {
+            System.err.println("Erreur de création de fichier");
+        }
+
+
     }
 
     public static void creerFichierPIF() {
+        JFileChooser choixImage = new JFileChooser();
+        int imageChoisie = choixImage.showOpenDialog(null);
 
+        if (imageChoisie == JFileChooser.APPROVE_OPTION) {
+            CreateurFichierPIF.creerFichierPIF(choixImage.getSelectedFile().getPath());
+        }
     }
 }

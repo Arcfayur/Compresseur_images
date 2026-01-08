@@ -24,9 +24,9 @@ public class TableDeCodesCanonique {
 		this.trier();
 		this.affecterNouveauxCodes();
 
-		for (EntreeDeTableCanonique entree : this.tableCanonique) {
+		/* for (EntreeDeTableCanonique entree : this.tableCanonique) {
 			System.out.println(entree.toString());
-		}
+		} */
 
 	}
 
