@@ -53,34 +53,35 @@ public class CreateurFichierPIF {
                 EntreeDeTableCanonique[] entreesVertes = tableVertCanonique.getCodesCanoniques();
                 EntreeDeTableCanonique[] entreesBleues = tableBleuCanonique.getCodesCanoniques();
 
-                int j = 0;
+                byte[] longueurs = new byte[256];
 
-                for (int i = 0; i != 256; i++) {
-                    if (entreesRouges[j].getValeur() == i) {
-                        flux.writeByte(entreesRouges[i].getCode().length());
-                        j++;
-                    } else {
-                        flux.writeByte(0);
-                    }
-                } 
+                // Remplissage table canonique rouge
+                for (EntreeDeTableCanonique e : entreesRouges) {
+                    longueurs[e.getValeur()] = (byte) e.getCode().length();
+                }
 
-                for (int i = 0; i != 256; i++) {
-                    if (entreesVertes[j].getValeur() == i) {
-                        flux.writeByte(entreesVertes[i].getCode().length());
-                        j++;
-                    } else {
-                        flux.writeByte(0);
-                    }
-                } 
+                for (int i = 0; i < 256; i++) {
+                    flux.writeByte(longueurs[i]);
+                }
 
-                for (int i = 0; i != 256; i++) {
-                    if (entreesBleues[j].getValeur() == i) {
-                        flux.writeByte(entreesBleues[i].getCode().length());
-                        j++;
-                    } else {
-                        flux.writeByte(0);
-                    }
-                } 
+                // Remplissage table canonique verte
+                for (EntreeDeTableCanonique e : entreesVertes) {
+                    longueurs[e.getValeur()] = (byte) e.getCode().length();
+                }
+
+                for (int i = 0; i < 256; i++) {
+                    flux.writeByte(longueurs[i]);
+                }
+
+                // Remplissage table canonique bleue
+                for (EntreeDeTableCanonique e : entreesBleues) {
+                    longueurs[e.getValeur()] = (byte) e.getCode().length();
+                }
+
+                for (int i = 0; i < 256; i++) {
+                    flux.writeByte(longueurs[i]);
+                }
+                
 
             } catch (IOException e2) {
                 System.err.println("Erreur d'écriture du fichier.");
