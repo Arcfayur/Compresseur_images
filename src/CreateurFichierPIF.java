@@ -14,7 +14,7 @@ import javax.swing.JFileChooser;
 
 public class CreateurFichierPIF {
 
-    public static void creerFichierPIF(String nomFichier) {
+    public static void creerFichierPIF(String nomFichier, String sortie) {
 
         BufferedImage image = null;
         try {
@@ -27,6 +27,8 @@ public class CreateurFichierPIF {
             System.err.println("Erreur de lecture.");
             System.exit(1);
         }
+
+
 
         FilesDePriorite files = new FilesDePriorite(image);
 
@@ -47,7 +49,7 @@ public class CreateurFichierPIF {
 
         try {
             File fichier = new File(nomFichier);
-            DataOutputStream flux = new DataOutputStream(new FileOutputStream(fichier.getName().split("\\.")[0] + ".pif"));
+            DataOutputStream flux = new DataOutputStream(new FileOutputStream(sortie + fichier.getName().split("\\.")[0] + ".pif"));
 
             try {
                 flux.writeShort((short) image.getWidth());
@@ -158,7 +160,6 @@ public class CreateurFichierPIF {
                     tamponOctets[indice++] = (byte) tampon;
                 }
 
-                // écrire tout le buffer d’un coup dans le flux
                 flux.write(tamponOctets, 0, indice);
                 
 
@@ -178,15 +179,31 @@ public class CreateurFichierPIF {
 
         System.out.println("Fichier converti.");
 
-
     }
+
+
+    public static void creerFichierPIF(String nomFichier) {
+        JFileChooser choixSortie = new JFileChooser();
+        int sortie = choixSortie.showOpenDialog(null); 
+
+        if (sortie == JFileChooser.APPROVE_OPTION) {
+            CreateurFichierPIF.creerFichierPIF(choixSortie.getSelectedFile().getPath(), choixSortie.getSelectedFile().getPath());
+        }
+    }
+
 
     public static void creerFichierPIF() {
         JFileChooser choixImage = new JFileChooser();
         int imageChoisie = choixImage.showOpenDialog(null);
 
+        JFileChooser choixSortie = new JFileChooser();
+        int sortie = choixSortie.showOpenDialog(null); 
+
         if (imageChoisie == JFileChooser.APPROVE_OPTION) {
-            CreateurFichierPIF.creerFichierPIF(choixImage.getSelectedFile().getPath());
+            if (sortie == JFileChooser.APPROVE_OPTION) {
+                CreateurFichierPIF.creerFichierPIF(choixImage.getSelectedFile().getPath(), choixSortie.getSelectedFile().getPath());
+            }
         }
     }
+
 }
