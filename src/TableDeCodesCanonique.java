@@ -24,9 +24,9 @@ public class TableDeCodesCanonique {
 		this.trier();
 		this.affecterNouveauxCodes();
 
-		/* for (EntreeDeTableCanonique entree : this.tableCanonique) {
+		for (EntreeDeTableCanonique entree : this.tableCanonique) {
 			System.out.println(entree.toString());
-		} */
+		} 
 
 	}
 
@@ -69,6 +69,8 @@ public class TableDeCodesCanonique {
 	private void trier() {
 		this.triParLongueurCode();
 		this.triParValeur();
+		Arrays.sort(this.tableCanonique);
+
 	}
 
 	private void affecterNouveauxCodes() {
@@ -91,6 +93,10 @@ public class TableDeCodesCanonique {
 			code++;
 			longueurPrecedente = longueurActuelle;
 		}
+	}
+
+	public EntreeDeTableCanonique[] getCodesCanoniques() {
+		return this.tableCanonique;
 	}
 
 

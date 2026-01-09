@@ -48,6 +48,40 @@ public class CreateurFichierPIF {
             try {
                 flux.writeInt(image.getWidth());
                 flux.writeInt(image.getHeight());
+
+                EntreeDeTableCanonique[] entreesRouges = tableRougeCanonique.getCodesCanoniques();
+                EntreeDeTableCanonique[] entreesVertes = tableVertCanonique.getCodesCanoniques();
+                EntreeDeTableCanonique[] entreesBleues = tableBleuCanonique.getCodesCanoniques();
+
+                int j = 0;
+
+                for (int i = 0; i != 256; i++) {
+                    if (entreesRouges[j].getValeur() == i) {
+                        flux.writeByte(entreesRouges[i].getCode().length());
+                        j++;
+                    } else {
+                        flux.writeByte(0);
+                    }
+                } 
+
+                for (int i = 0; i != 256; i++) {
+                    if (entreesVertes[j].getValeur() == i) {
+                        flux.writeByte(entreesVertes[i].getCode().length());
+                        j++;
+                    } else {
+                        flux.writeByte(0);
+                    }
+                } 
+
+                for (int i = 0; i != 256; i++) {
+                    if (entreesBleues[j].getValeur() == i) {
+                        flux.writeByte(entreesBleues[i].getCode().length());
+                        j++;
+                    } else {
+                        flux.writeByte(0);
+                    }
+                } 
+
             } catch (IOException e2) {
                 System.err.println("Erreur d'écriture du fichier.");
             }
