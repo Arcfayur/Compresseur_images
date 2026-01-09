@@ -69,7 +69,6 @@ public class TableDeCodesCanonique {
 	private void trier() {
 		this.triParLongueurCode();
 		this.triParValeur();
-		Arrays.sort(this.tableCanonique);
 
 	}
 

@@ -1,11 +1,15 @@
 package fr.iutfbleau.PIF;
-import javax.imageio.ImageIO;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import javax.swing.JFileChooser;
-import java.io.FileOutputStream;
 import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.swing.JFileChooser;
 
 
 public class CreateurFichierPIF {
@@ -38,16 +42,16 @@ public class CreateurFichierPIF {
         TableDeCodesCanonique tableVertCanonique = new TableDeCodesCanonique(tableVert);
         TableDeCodesCanonique tableBleuCanonique = new TableDeCodesCanonique(tableBleu);
 
-        System.out.println("Tables canoniques finies");
-        System.out.println("Création du fichier");
+        System.out.println("Tables canoniques prêtes.");
+        System.out.println("Création du fichier...");
 
         try {
             File fichier = new File(nomFichier);
             DataOutputStream flux = new DataOutputStream(new FileOutputStream(fichier.getName().split("\\.")[0] + ".pif"));
 
             try {
-                flux.writeInt(image.getWidth());
-                flux.writeInt(image.getHeight());
+                flux.writeShort((short) image.getWidth());
+                flux.writeShort((short) image.getHeight());
 
                 EntreeDeTableCanonique[] entreesRouges = tableRougeCanonique.getCodesCanoniques();
                 EntreeDeTableCanonique[] entreesVertes = tableVertCanonique.getCodesCanoniques();
@@ -65,6 +69,8 @@ public class CreateurFichierPIF {
                 }
 
                 // Remplissage table canonique verte
+                longueurs = new byte[256];
+
                 for (EntreeDeTableCanonique e : entreesVertes) {
                     longueurs[e.getValeur()] = (byte) e.getCode().length();
                 }
@@ -74,6 +80,8 @@ public class CreateurFichierPIF {
                 }
 
                 // Remplissage table canonique bleue
+                longueurs = new byte[256];
+
                 for (EntreeDeTableCanonique e : entreesBleues) {
                     longueurs[e.getValeur()] = (byte) e.getCode().length();
                 }
@@ -81,6 +89,77 @@ public class CreateurFichierPIF {
                 for (int i = 0; i < 256; i++) {
                     flux.writeByte(longueurs[i]);
                 }
+
+                // Remplissage des pixels
+                Map<Integer, String> dictRouge = new HashMap<>();
+                Map<Integer, String> dictVert = new HashMap<>();
+                Map<Integer, String> dictBleu = new HashMap<>();
+
+                for (EntreeDeTableCanonique e : entreesRouges) {
+                    dictRouge.put(e.getValeur(), e.getCode());
+                }
+
+                for (EntreeDeTableCanonique e : entreesVertes) {
+                    dictVert.put(e.getValeur(), e.getCode());
+                }
+
+                for (EntreeDeTableCanonique e : entreesBleues) {
+                    dictBleu.put(e.getValeur(), e.getCode());
+                }
+
+                int longueurImage = image.getWidth();
+                int hauteurImage = image.getHeight();
+
+                int tampon = 0;
+                int nbBits = 0;
+                byte[] tamponOctets = new byte[100000];
+                int indice = 0;
+
+                for (int i = 0; i < hauteurImage; i++) {
+                    for (int j = 0; j < longueurImage; j++) {
+                        Color pixel = new Color(image.getRGB(j, i));
+
+                        String[] codes = {dictRouge.get(pixel.getRed()), dictVert.get(pixel.getGreen()), dictBleu.get(pixel.getBlue())};
+
+                        for (String code : codes) {
+                            for (int k = 0; k < code.length(); k++) {
+                                tampon <<= 1; // on décale d'un bit
+                                // et on ajoute 0 ou 1 en fonction du code canonique
+                                if (code.charAt(k) == '1') {
+                                    tampon |= 1;
+                                } else {
+                                    tampon |= 0;
+                                }
+
+                                nbBits++;
+
+                                // si on a 8 bits, on ajoute au tableau de tampons
+                                if (nbBits == 8) {
+                                    // si le tableau est plein, on double sa taille
+                                    if (indice == tamponOctets.length) {
+                                        tamponOctets = Arrays.copyOf(tamponOctets, tamponOctets.length * 2);
+                                    }
+
+                                    tamponOctets[indice++] = (byte) tampon;
+                                    tampon = 0;
+                                    nbBits = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // si il reste des bits à écrire, on les ajoute 
+                if (nbBits > 0) {
+                    tampon <<= (8 - nbBits);
+                    if (indice == tamponOctets.length) {
+                        tamponOctets = Arrays.copyOf(tamponOctets, tamponOctets.length * 2);
+                    }
+                    tamponOctets[indice++] = (byte) tampon;
+                }
+
+                // écrire tout le buffer d’un coup dans le flux
+                flux.write(tamponOctets, 0, indice);
                 
 
             } catch (IOException e2) {
@@ -96,6 +175,8 @@ public class CreateurFichierPIF {
         } catch (IOException e) {
             System.err.println("Erreur de création de fichier");
         }
+
+        System.out.println("Fichier converti.");
 
 
     }
