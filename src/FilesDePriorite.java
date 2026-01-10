@@ -9,13 +9,14 @@ public class FilesDePriorite {
 	private PriorityQueue<Noeud> queueRouge;
 	private PriorityQueue<Noeud> queueVert;
 	private PriorityQueue<Noeud> queueBleu;
+	private TableDeFrequences table;
 
 
 	public FilesDePriorite(BufferedImage image) {
 
-		TableDeFrequences table = new TableDeFrequences(image);
+		this.table = new TableDeFrequences(image);
 
-		System.out.println(table);
+		System.out.println(this.table);
 
 		this.queueRouge = creerFileDePriorite(table.getTableDeFrequencesRouge());
 		this.queueVert = creerFileDePriorite(table.getTableDeFrequencesVert());
@@ -51,5 +52,8 @@ public class FilesDePriorite {
 		return this.queueBleu;
 	}
 
+	public TableDeFrequences getTableDeFrequences() {
+		return this.table;
+	}
 
 }

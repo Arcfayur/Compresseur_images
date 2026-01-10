@@ -98,6 +98,16 @@ public class TableDeCodesCanonique {
 		return this.tableCanonique;
 	}
 
+	public String[] getCodesCanoniquesString() {
+		String[] aRenvoyer = new String[256];
+		Arrays.fill(aRenvoyer, "0");
+
+		for (EntreeDeTableCanonique e : this.tableCanonique) {
+			aRenvoyer[e.getValeur()] = e.getCode();
+		}
+
+		return aRenvoyer;
+  	}
 
 
 }
