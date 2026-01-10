@@ -57,7 +57,8 @@ public class FenetreConvertisseur extends JFrame {
         panneauCompresser.setLayout(new FlowLayout());
         JButton compresser = new JButton("Compresser");
         compresser.setFont(new Font("Arial", Font.PLAIN, 20));
-        compresser.setFocusPainted(false);    
+        compresser.setFocusPainted(false);
+        compresser.addActionListener(new ControleurBoutonCompresser(nomFichier, tableRougeCanonique, tableVertCanonique, tableBleuCanonique, this, this.sortie));
         panneauCompresser.add(compresser);
         this.add(panneauCompresser, BorderLayout.CENTER);
 
@@ -80,13 +81,13 @@ public class FenetreConvertisseur extends JFrame {
             label.setForeground(couleurs[j]);
             panneau.add(label, BorderLayout.NORTH);
 
-            // Table de fréquences
             JPanel table = new JPanel(new GridLayout(257, 4));
             table.add(new JLabel("Valeur"));
             table.add(new JLabel("Fréquence"));
             table.add(new JLabel("Code Initial"));
             table.add(new JLabel("Code canonique"));
             for (int i = 0; i < 256; i++) {
+                // valeurs
                 JLabel valeur = new JLabel("" + i);
                 valeur.setBorder(new LineBorder(new Color(125, 125, 125), 1));
                 if (i % 2 == 1) {
@@ -95,6 +96,7 @@ public class FenetreConvertisseur extends JFrame {
                 }
                 table.add(valeur);
 
+                // fréquences
                 JLabel frequence = new JLabel("" + tablesFrequences[j][i]);
                 frequence.setBorder(new LineBorder(new Color(150, 150, 150), 1));
                 if (i % 2 == 1) {
@@ -103,6 +105,7 @@ public class FenetreConvertisseur extends JFrame {
                 }
                 table.add(frequence);
 
+                // codes initiaux
                 JLabel codeInitial = new JLabel("" + tablesInitiales[j][i]);
                 codeInitial.setBorder(new LineBorder(new Color(150, 150, 150), 1)); 
                 if (i % 2 == 1) {
@@ -111,6 +114,7 @@ public class FenetreConvertisseur extends JFrame {
                 }
                 table.add(codeInitial);
 
+                // codes canoniques
                 JLabel codeCanonique = new JLabel("" + tablesCanoniques[j][i]);
                 codeCanonique.setBorder(new LineBorder(new Color(150, 150, 150), 1)); 
                 if (i % 2 == 1) {
@@ -127,7 +131,6 @@ public class FenetreConvertisseur extends JFrame {
             contenuTables.add(panneau);
         }
 
-        // Panel global pour BorderLayout.SOUTH
         JPanel panneauTablesGlobal = new JPanel(new BorderLayout());
         panneauTablesGlobal.add(contenuTables, BorderLayout.CENTER);
         panneauTablesGlobal.setPreferredSize(new Dimension(900, 300));

@@ -14,7 +14,7 @@ import javax.swing.JFileChooser;
 
 public class CreateurFichierPIF {
 
-    public static void creerFichierPIF(String nomFichier, String sortie) {
+    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu, String sortie) {
         
         BufferedImage image = null;
         try {
@@ -28,21 +28,6 @@ public class CreateurFichierPIF {
             System.exit(1);
         }
 
-
-
-        FilesDePriorite files = new FilesDePriorite(image);
-
-		ArbreDeHuffman arbreRouge = new ArbreDeHuffman(files.getQueueRouge());
-        ArbreDeHuffman arbreVert = new ArbreDeHuffman(files.getQueueVert());
-        ArbreDeHuffman arbreBleu = new ArbreDeHuffman(files.getQueueBleu());
-
-		TableDeCodes tableRouge = new TableDeCodes(arbreRouge);
-        TableDeCodes tableVert = new TableDeCodes(arbreVert);
-        TableDeCodes tableBleu = new TableDeCodes(arbreBleu);
-
-		TableDeCodesCanonique tableRougeCanonique = new TableDeCodesCanonique(tableRouge);
-        TableDeCodesCanonique tableVertCanonique = new TableDeCodesCanonique(tableVert);
-        TableDeCodesCanonique tableBleuCanonique = new TableDeCodesCanonique(tableBleu);
 
         System.out.println("Tables canoniques prêtes.");
         System.out.println("Création du fichier...");
@@ -182,27 +167,12 @@ public class CreateurFichierPIF {
     }
 
 
-    public static void creerFichierPIF(String nomFichier) {
+    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu) {
         JFileChooser choixSortie = new JFileChooser();
         int sortie = choixSortie.showOpenDialog(null); 
 
         if (sortie == JFileChooser.APPROVE_OPTION) {
-            CreateurFichierPIF.creerFichierPIF(choixSortie.getSelectedFile().getPath(), choixSortie.getSelectedFile().getPath());
-        }
-    }
-
-
-    public static void creerFichierPIF() {
-        JFileChooser choixImage = new JFileChooser();
-        int imageChoisie = choixImage.showOpenDialog(null);
-
-        JFileChooser choixSortie = new JFileChooser();
-        int sortie = choixSortie.showOpenDialog(null); 
-
-        if (imageChoisie == JFileChooser.APPROVE_OPTION) {
-            if (sortie == JFileChooser.APPROVE_OPTION) {
-                CreateurFichierPIF.creerFichierPIF(choixImage.getSelectedFile().getPath(), choixSortie.getSelectedFile().getPath());
-            }
+            CreateurFichierPIF.creerFichierPIF(choixSortie.getSelectedFile().getPath(), tableRouge, tableVert, tableBleu, choixSortie.getSelectedFile().getPath());
         }
     }
 

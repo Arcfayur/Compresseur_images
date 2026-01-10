@@ -51,11 +51,11 @@ ${BUILD_PATH}TableDeCodesCanonique.class : src/TableDeCodesCanonique.java ${BUIL
 ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 	${JC} ${JCFLAGS} src/EntreeDeTableCanonique.java	
 
-${BUILD_PATH}CreateurFichierPIF.class : src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+${BUILD_PATH}CreateurFichierPIF.class : src/CreateurFichierPIF.java ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/CreateurFichierPIF.java
 
-${BUILD_PATH}FenetreConvertisseur.class : src/FenetreConvertisseur.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
-	${JC} ${JCFLAGS} src/FenetreConvertisseur.java
+${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java
 
 ### REGLES OPTIONNELLES ###
 convert: ${BUILD_PATH}MainConvertisseur.class
