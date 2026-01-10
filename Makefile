@@ -21,14 +21,16 @@ ${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}F
 	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
 	@echo "Pour lancer le convertisseur :"
-	@echo "    - make convert                               (créer l'archive .jar du convertisseur)"
-	@echo "    - java -jar ConvertisseurPIF.jar             (exécuter l'archive .jar du convertisseur)"
-	@echo "    - java -jar ConvertisseurPIF.jar <fichier>   (exécuter l'archive .jar du convertisseur avec un fichier passé en argument)"
+	@echo "    - make convert" 
+	@echo "    - java -jar ConvertisseurPIF.jar"
+	@echo "    - java -jar ConvertisseurPIF.jar <fichier>"
+	@echo "    - java -jar ConvertisseurPIF.jar <fichier> <sortie>"
 	@echo ""
 	@echo "Pour lancer le visualisateur :" 
-	@echo "    - make visualize                              (créer l'archive .jar du visualisateur)"
-	@echo "    - java -jar VisualisateurPIF.jar              (exécuter l'archive .jar du visualisateur)"
-	@echo "    - java -jar VisualisateurPIF.jar <fichier>    (exécuter l'archive .jar du visualisateur avec un fichier passé en argument)"
+	@echo "    - make visualize"
+	@echo "    - java -jar VisualisateurPIF.jar"
+	@echo "    - java -jar VisualisateurPIF.jar <fichier.pif>"
+	@echo "(Vous pouvez aussi utiliser make all pour créer les 2 archives .jar en une seule commande)"
 
 ${BUILD_PATH}TableDeFrequences.class : src/TableDeFrequences.java
 	${JC} ${JCFLAGS} src/TableDeFrequences.java
@@ -51,17 +53,21 @@ ${BUILD_PATH}TableDeCodesCanonique.class : src/TableDeCodesCanonique.java ${BUIL
 ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 	${JC} ${JCFLAGS} src/EntreeDeTableCanonique.java	
 
-${BUILD_PATH}CreateurFichierPIF.class : src/CreateurFichierPIF.java ${BUILD_PATH}TableDeCodesCanonique.class
-	${JC} ${JCFLAGS} src/CreateurFichierPIF.java
-
-${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
-	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java
+${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}CreateurFichierPIF.class ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java
 
 ### REGLES OPTIONNELLES ###
 convert: ${BUILD_PATH}MainConvertisseur.class
 	echo "Main-Class: fr.iutfbleau.PIF.MainConvertisseur" > MANIFEST.MF
 	jar cvfm ConvertisseurPIF.jar MANIFEST.MF -C build .
 	rm MANIFEST.MF
+
+visualize :
+	echo "Main-Class: fr.iutfbleau.PIF.MainVisualisateur" > MANIFEST.MF
+	jar cvfm VisualisateurPIF.jar MANIFEST.MF -C build .
+	rm MANIFEST.MF
+
+all : convert visualize
 
 clean :
 	-rm -r build/fr/iutfbleau/PIF/*.class
@@ -80,4 +86,4 @@ cleanjavadoc :
 	rm -r javadoc
 
 ### BUTS FACTICES ###
-.PHONY : convert cleanjar clean mrproper javadoc cleanjavadoc
+.PHONY : convert visualize all cleanjar clean mrproper javadoc cleanjavadoc
