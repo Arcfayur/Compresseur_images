@@ -10,9 +10,17 @@ import javax.swing.border.LineBorder;
 
 public class FenetreConvertisseur extends JFrame {
 
-    private String sortie;
+    public FenetreConvertisseur(String nomFichier, String sortie) {
 
-    public FenetreConvertisseur(String nomFichier) {
+        if (nomFichier.equals("")) {
+            JFileChooser choixFichier = new JFileChooser();
+            int fichierChoisi = choixFichier.showOpenDialog(null);
+            if (fichierChoisi == JFileChooser.APPROVE_OPTION) {
+                nomFichier = choixFichier.getSelectedFile().getAbsolutePath();
+            } else {
+                System.exit(0);
+            }
+        }
         this.setSize(900, 730);
         this.setLocation(200, 200);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -46,7 +54,7 @@ public class FenetreConvertisseur extends JFrame {
         this.setLayout(new BorderLayout());
 
         // IMAGE
-        double ratioReduction = Math.min(600.0 / image.getWidth(), 500.0 / image.getHeight()); // Taille max de l'image 400x300
+        double ratioReduction = Math.min(600.0 / image.getWidth(), 250.0 / image.getHeight());
         Image imageReduite = image.getScaledInstance((int) (image.getWidth() * ratioReduction), (int) (image.getHeight() * ratioReduction), Image.SCALE_SMOOTH);
         JLabel labelImage = new JLabel(new ImageIcon(imageReduite));
         labelImage.setBorder(new EmptyBorder(40, 20, 20, 20));
@@ -58,7 +66,7 @@ public class FenetreConvertisseur extends JFrame {
         JButton compresser = new JButton("Compresser");
         compresser.setFont(new Font("Arial", Font.PLAIN, 20));
         compresser.setFocusPainted(false);
-        compresser.addActionListener(new ControleurBoutonCompresser(nomFichier, tableRougeCanonique, tableVertCanonique, tableBleuCanonique, this, this.sortie));
+        compresser.addActionListener(new ControleurBoutonCompresser(nomFichier, tableRougeCanonique, tableVertCanonique, tableBleuCanonique, this, sortie));
         panneauCompresser.add(compresser);
         this.add(panneauCompresser, BorderLayout.CENTER);
 
@@ -136,5 +144,13 @@ public class FenetreConvertisseur extends JFrame {
         panneauTablesGlobal.setPreferredSize(new Dimension(900, 300));
         this.add(panneauTablesGlobal, BorderLayout.SOUTH);
                 
+    }
+
+    public FenetreConvertisseur (String nomFichier) {
+        this(nomFichier, null);
+    }
+
+    public FenetreConvertisseur() {
+        this("");
     }
 }

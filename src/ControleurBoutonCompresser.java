@@ -23,8 +23,9 @@ public class ControleurBoutonCompresser implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        System.out.println(this.sortie);
         if (this.sortie == null) {
-            CreateurFichierPIF.creerFichierPIF(this.nomFichier, this.tableRouge, this.tableVert, this.tableBleu);
+            CreateurFichierPIF.creerFichierPIF(this.nomFichier, this.tableRouge, this.tableVert, this.tableBleu, this.fenetre);
         } else {
             CreateurFichierPIF.creerFichierPIF(this.nomFichier, this.tableRouge, this.tableVert, this.tableBleu, this.sortie);
         }

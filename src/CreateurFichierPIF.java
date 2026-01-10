@@ -14,7 +14,7 @@ import javax.swing.JFileChooser;
 
 public class CreateurFichierPIF {
 
-    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu, String sortie) {
+    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRougeCanonique, TableDeCodesCanonique tableVertCanonique, TableDeCodesCanonique tableBleuCanonique, String sortie) {
         
         BufferedImage image = null;
         try {
@@ -33,8 +33,10 @@ public class CreateurFichierPIF {
         System.out.println("Création du fichier...");
 
         try {
-            File fichier = new File(nomFichier);
-            DataOutputStream flux = new DataOutputStream(new FileOutputStream(sortie + fichier.getName().split("\\.")[0] + ".pif"));
+            File fichier = new File(sortie);
+            System.out.println(fichier.getAbsolutePath().split("\\.")[0] + ".pif");
+            DataOutputStream flux = new DataOutputStream(new FileOutputStream(fichier.getPath().split("\\.")[0] + ".pif"));
+
 
             try {
                 flux.writeShort((short) image.getWidth());
@@ -167,12 +169,13 @@ public class CreateurFichierPIF {
     }
 
 
-    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu) {
+    public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu, FenetreConvertisseur fenetre) {
         JFileChooser choixSortie = new JFileChooser();
-        int sortie = choixSortie.showOpenDialog(null); 
+        int sortie = choixSortie.showOpenDialog(fenetre); 
 
         if (sortie == JFileChooser.APPROVE_OPTION) {
-            CreateurFichierPIF.creerFichierPIF(choixSortie.getSelectedFile().getPath(), tableRouge, tableVert, tableBleu, choixSortie.getSelectedFile().getPath());
+            System.out.println(choixSortie.getSelectedFile().getAbsolutePath());
+            CreateurFichierPIF.creerFichierPIF(nomFichier, tableRouge, tableVert, tableBleu, choixSortie.getSelectedFile().getPath());
         }
     }
 
