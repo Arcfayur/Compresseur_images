@@ -17,6 +17,7 @@ PACKAGE_NAME = fr.iutfbleau.PIF.
 BUILD_PATH = build/fr/iutfbleau/PIF/
 
 ### REGLES ESSENTIELLES ###
+
 ${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}FenetreConvertisseur.class 
 	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
@@ -56,13 +57,20 @@ ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 ${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java
 
+${BUILD_PATH}MainVisualisateur.class : src/MainVisualisateur.java ${BUILD_PATH}LecteurFichierPIF.class
+	${JC} ${JCFLAGS} src/MainVisualisateur.java
+
+${BUILD_PATH}LecteurFichierPIF.class : src/LecteurFichierPIF.java ${BUILD_PATH}EntreeDeTableCanonique.class
+	${JC} ${JCFLAGS} src/LecteurFichierPIF.java
+
+
 ### REGLES OPTIONNELLES ###
 convert: ${BUILD_PATH}MainConvertisseur.class
 	echo "Main-Class: fr.iutfbleau.PIF.MainConvertisseur" > MANIFEST.MF
 	jar cvfm ConvertisseurPIF.jar MANIFEST.MF -C build .
 	rm MANIFEST.MF
 
-visualize :
+visualize : ${BUILD_PATH}MainVisualisateur.class
 	echo "Main-Class: fr.iutfbleau.PIF.MainVisualisateur" > MANIFEST.MF
 	jar cvfm VisualisateurPIF.jar MANIFEST.MF -C build .
 	rm MANIFEST.MF
