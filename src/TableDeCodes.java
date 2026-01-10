@@ -16,7 +16,7 @@ public class TableDeCodes {
 		this.table = new HashMap<Integer, String>();
 
 		this.creerTable(arbre.getRacine(), new String(""));
-		System.out.println(this.table.toString());
+		//System.out.println(this.table.toString());
 	}
 
 	private void creerTable(Noeud racine, String codeAAjouter) {

@@ -53,7 +53,7 @@ ${BUILD_PATH}TableDeCodesCanonique.class : src/TableDeCodesCanonique.java ${BUIL
 ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 	${JC} ${JCFLAGS} src/EntreeDeTableCanonique.java	
 
-${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}CreateurFichierPIF.class ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java
 
 ### REGLES OPTIONNELLES ###
@@ -85,5 +85,7 @@ javadoc :
 cleanjavadoc :
 	rm -r javadoc
 
+cleanall : clean cleanjar cleanjavadoc
+
 ### BUTS FACTICES ###
-.PHONY : convert visualize all cleanjar clean mrproper javadoc cleanjavadoc
+.PHONY : convert visualize all cleanjar clean cleanall mrproper javadoc cleanjavadoc
