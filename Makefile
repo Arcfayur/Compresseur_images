@@ -17,7 +17,7 @@ PACKAGE_NAME = fr.iutfbleau.PIF.
 BUILD_PATH = build/fr/iutfbleau/PIF/
 
 ### REGLES ESSENTIELLES ###
-${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}CreateurFichierPIF.class 
+${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}FenetreConvertisseur.class 
 	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
 	@echo "Pour lancer le convertisseur :"
@@ -53,6 +53,9 @@ ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 
 ${BUILD_PATH}CreateurFichierPIF.class : src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/CreateurFichierPIF.java
+
+${BUILD_PATH}FenetreConvertisseur.class : src/FenetreConvertisseur.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
+	${JC} ${JCFLAGS} src/FenetreConvertisseur.java
 
 ### REGLES OPTIONNELLES ###
 convert: ${BUILD_PATH}MainConvertisseur.class

@@ -15,7 +15,7 @@ import javax.swing.JFileChooser;
 public class CreateurFichierPIF {
 
     public static void creerFichierPIF(String nomFichier, String sortie) {
-
+        
         BufferedImage image = null;
         try {
             image = ImageIO.read(new File(nomFichier));
