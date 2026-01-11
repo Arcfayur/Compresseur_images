@@ -42,7 +42,7 @@ ${BUILD_PATH}FilesDePriorite.class : src/FilesDePriorite.java ${BUILD_PATH}Table
 ${BUILD_PATH}Noeud.class : src/Noeud.java
 	${JC} ${JCFLAGS} src/Noeud.java
 
-${BUILD_PATH}ArbreDeHuffman.class : src/ArbreDeHuffman.java ${BUILD_PATH}FilesDePriorite.class
+${BUILD_PATH}ArbreDeHuffman.class : src/ArbreDeHuffman.java
 	${JC} ${JCFLAGS} src/ArbreDeHuffman.java
 
 ${BUILD_PATH}TableDeCodes.class : src/TableDeCodes.java ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}Noeud.class
