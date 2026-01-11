@@ -22,14 +22,14 @@ ${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}F
 	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
 	@echo "Pour lancer le convertisseur :"
-	@echo "    - make convert" 
-	@echo "    - java -jar ConvertisseurPIF.jar"
+	@echo "    - make convert (compilation du jar)" 
+	@echo "    - java -jar ConvertisseurPIF.jar / make runconvert"
 	@echo "    - java -jar ConvertisseurPIF.jar <fichier>"
 	@echo "    - java -jar ConvertisseurPIF.jar <fichier> <sortie>"
 	@echo ""
 	@echo "Pour lancer le visualisateur :" 
-	@echo "    - make visualize"
-	@echo "    - java -jar VisualisateurPIF.jar"
+	@echo "    - make visualize (compilation du jar)"
+	@echo "    - java -jar VisualisateurPIF.jar / make runvisualize"
 	@echo "    - java -jar VisualisateurPIF.jar <fichier.pif>"
 	@echo "(Vous pouvez aussi utiliser make all pour créer les 2 archives .jar en une seule commande)"
 
@@ -105,5 +105,11 @@ cleanjavadoc :
 
 cleanall : clean cleanjar cleanjavadoc
 
+runconvert: convert
+	java -jar ConvertisseurPIF.jar
+
+runvisualize: visualize
+	java -jar VisualisateurPIF.jar
+
 ### BUTS FACTICES ###
-.PHONY : convert visualize all cleanjar clean cleanall mrproper javadoc cleanjavadoc
+.PHONY : convert visualize runconvert runvisualize all cleanjar clean cleanall mrproper javadoc cleanjavadoc
