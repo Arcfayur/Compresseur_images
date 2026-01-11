@@ -18,7 +18,7 @@ BUILD_PATH = build/fr/iutfbleau/PIF/
 
 ### REGLES ESSENTIELLES ###
 
-${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}FenetreConvertisseur.class 
+${BUILD_PATH}MainConvertisseur.class : src/MainConvertisseur.java ${BUILD_PATH}FenetreConvertisseur.class ${BUILD_PATH}MainVisualisateur.class
 	${JC} ${JCFLAGS} src/MainConvertisseur.java
 	@echo "Fichiers compilés."
 	@echo "Pour lancer le convertisseur :"
@@ -57,14 +57,18 @@ ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 ${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java
 
+
 ${BUILD_PATH}MainVisualisateur.class : src/MainVisualisateur.java ${BUILD_PATH}LecteurFichierPIF.class ${BUILD_PATH}FenetreVisualisateur.class
 	${JC} ${JCFLAGS} src/MainVisualisateur.java
 
 ${BUILD_PATH}LecteurFichierPIF.class : src/LecteurFichierPIF.java ${BUILD_PATH}EntreeDeTableCanonique.class
 	${JC} ${JCFLAGS} src/LecteurFichierPIF.java
 
-${BUILD_PATH}FenetreVisualisateur.class ControleurFenetreVisualisateur.class: src/FenetreVisualisateur.java src/ControleurFenetreVisualisateur.java ${BUILD_PATH}JImagePIF.class
-	${JC} ${JCFLAGS} src/FenetreVisualisateur.java src/ControleurFenetreVisualisateur.java
+${BUILD_PATH}FenetreVisualisateur.class : src/FenetreVisualisateur.java ${BUILD_PATH}JImagePIF.class ${BUILD_PATH}ControleurFenetreVisualisateur.class
+	${JC} ${JCFLAGS} src/FenetreVisualisateur.java
+
+${BUILD_PATH}ControleurFenetreVisualisateur.class : src/ControleurFenetreVisualisateur.java ${BUILD_PATH}JImagePIF.class
+	${JC} ${JCFLAGS} src/ControleurFenetreVisualisateur.java
 
 ${BUILD_PATH}JImagePIF.class : src/JImagePIF.java
 	${JC} ${JCFLAGS} src/JImagePIF.java

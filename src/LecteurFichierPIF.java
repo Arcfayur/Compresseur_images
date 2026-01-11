@@ -27,6 +27,7 @@ public class LecteurFichierPIF {
      * @param nomFichier le nom du fichier PIF à lire
      * @return l'image reconstituée
      */
+    @SuppressWarnings("unchecked") // Pour le tableau de Map
     public static BufferedImage lireFichierPIF(String nomFichier) {
 
         BufferedImage image = null;
