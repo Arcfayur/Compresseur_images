@@ -10,10 +10,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.awt.Color;
+import java.nio.Buffer;
 
 public class LecteurFichierPIF {
 
-    public static void lireFichierPIF(String nomFichier) {
+    public static BufferedImage lireFichierPIF(String nomFichier) {
+
+        BufferedImage image = null;
         if (!nomFichier.endsWith(".pif")) {
             System.err.println("Le fichier spécifié n'est pas un fichier .pif");
         }
@@ -41,14 +44,13 @@ public class LecteurFichierPIF {
                     longueursBleu[i] = flux.readByte();
                 }
 
-                BufferedImage image = new BufferedImage(largeur, hauteur, BufferedImage.TYPE_INT_RGB);
+                image = new BufferedImage(largeur, hauteur, BufferedImage.TYPE_INT_RGB);
 
                 // reconstitution des tables de codes canoniques
                 Map<String, Integer> tableRouge = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursRouge);
                 Map<String, Integer> tableVert = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursVert);
                 Map<String, Integer> tableBleu = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursBleu);
 
-                // taille du buffer (peut être plus grande si image grande)
                 byte[] tamponComplet = new byte[100000]; // On lit par blocs de 100000 octets
                 int tailleTampon = flux.read(tamponComplet); 
                 int indiceTampon = 0;  
@@ -100,76 +102,78 @@ public class LecteurFichierPIF {
             System.err.println("Erreur d'ouverture du fichier.");
             System.exit(1);
         }
+
+        return image;
     
     }
 
     private static Map<String, Integer> reconstruireTableCodesCanonique(byte[] longueurs) {
         Map<String, Integer> table = new HashMap<>();
-        EntreeDeTableCanonique[] entrees = new EntreeDeTableCanonique[256];
-
-        for (int i = 0; i != longueurs.length; i++) {
-            entrees[i] = new EntreeDeTableCanonique(i, "" + longueurs[i]);
-        }
-
-        // tri des symboles par longueur de code
-        int indiceMinimum;
-		for (int i = 0; i != entrees.length-1; i++) {
-			indiceMinimum = i;
-			for (int j = i+1; j != entrees.length; j++) {
-				if (Integer.parseInt(entrees[j].getCode()) < Integer.parseInt(entrees[indiceMinimum].getCode())) {
-					indiceMinimum = j;
-				}
-			}
-			EntreeDeTableCanonique temp = entrees[indiceMinimum];
-			entrees[indiceMinimum] = entrees[i];
-			entrees[i] = temp;
-		}
-
-        // tri des symboles de même longueur par valeur croissante
-        List<Integer> indices = new ArrayList<>();	
-		indices.add(0);
-		int tailleCodeActuelle = Integer.parseInt(entrees[0].getCode());
-		for (int i = 0; i != entrees.length; i++) {
-			if (Integer.parseInt(entrees[i].getCode()) > tailleCodeActuelle) {
-				tailleCodeActuelle = Integer.parseInt(entrees[i].getCode());
-				indices.add(i);
-			}
-
-		}
-
-		for (int i = 0; i != indices.size()-1; i++) {
-			Arrays.sort(entrees, indices.get(i), indices.get(i+1));
-		}
-		Arrays.sort(entrees, indices.get(indices.size()-1), entrees.length);
-
-        // affectation des codes binaires
-
-        int code = 0;
-		int longueurPrecedente = Integer.parseInt(entrees[0].getCode());
-
-		for (int i = 0; i < entrees.length; i++) {
-			int longueurActuelle = Integer.parseInt(entrees[i].getCode());
-
-			code <<= (longueurActuelle - longueurPrecedente);
-
-			String binaire = Integer.toBinaryString(code);
-
-			while (binaire.length() < longueurActuelle) {
-				binaire = "0" + binaire;
-			}
-
-			entrees[i].setCode(binaire);
-
-			code++;
-			longueurPrecedente = longueurActuelle;
-		}
-
-        for (EntreeDeTableCanonique e : entrees) {
-            if (e.getCode().length() > 0) {
-                table.put(e.getCode(), e.getValeur());
+        
+        List<EntreeDeTableCanonique> listeEntrees = new ArrayList<>();
+        for (int i = 0; i < longueurs.length; i++) {
+            if (longueurs[i] > 0) {
+                listeEntrees.add(new EntreeDeTableCanonique(i, "" + longueurs[i]));
             }
         }
         
+        EntreeDeTableCanonique[] entrees = listeEntrees.toArray(new EntreeDeTableCanonique[0]);
+
+        if (entrees.length == 0) {
+            return table;
+        } 
+
+        // tri des symboles par longueur de code
+        int indiceMinimum;
+        for (int i = 0; i < entrees.length - 1; i++) {
+            indiceMinimum = i;
+            for (int j = i + 1; j < entrees.length; j++) {
+                if (Integer.parseInt(entrees[j].getCode()) < Integer.parseInt(entrees[indiceMinimum].getCode())) {
+                    indiceMinimum = j;
+                }
+            }
+            EntreeDeTableCanonique temp = entrees[indiceMinimum];
+            entrees[indiceMinimum] = entrees[i];
+            entrees[i] = temp;
+        }
+
+        // tri des symboles de même longueur par valeur croissante
+        List<Integer> indices = new ArrayList<>();
+        indices.add(0);
+        int tailleCodeActuelle = Integer.parseInt(entrees[0].getCode());
+        for (int i = 0; i < entrees.length; i++) {
+            if (Integer.parseInt(entrees[i].getCode()) > tailleCodeActuelle) {
+                tailleCodeActuelle = Integer.parseInt(entrees[i].getCode());
+                indices.add(i);
+            }
+        }
+
+        indices.add(entrees.length); 
+
+        for (int i = 0; i < indices.size() - 1; i++) {
+             Arrays.sort(entrees, indices.get(i), indices.get(i+1));
+        }
+
+        // affectation des codes binaires
+        int code = 0;
+        int longueurPrecedente = Integer.parseInt(entrees[0].getCode());
+
+        for (int i = 0; i < entrees.length; i++) {
+            int longueurActuelle = Integer.parseInt(entrees[i].getCode());
+
+            code <<= (longueurActuelle - longueurPrecedente);
+
+            String binaire = Integer.toBinaryString(code);
+
+            while (binaire.length() < longueurActuelle) {
+                binaire = "0" + binaire;
+            }
+
+            table.put(binaire, entrees[i].getValeur());
+
+            code++;
+            longueurPrecedente = longueurActuelle;
+        }
 
         return table;
     }

@@ -57,11 +57,14 @@ ${BUILD_PATH}EntreeDeTableCanonique.class : src/EntreeDeTableCanonique.java
 ${BUILD_PATH}FenetreConvertisseur.class ControleurBoutonCompresser.class CreateurFichierPIF.class : src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java ${BUILD_PATH}FilesDePriorite.class ${BUILD_PATH}ArbreDeHuffman.class ${BUILD_PATH}TableDeCodes.class ${BUILD_PATH}TableDeCodesCanonique.class
 	${JC} ${JCFLAGS} src/FenetreConvertisseur.java src/ControleurBoutonCompresser.java src/CreateurFichierPIF.java
 
-${BUILD_PATH}MainVisualisateur.class : src/MainVisualisateur.java ${BUILD_PATH}LecteurFichierPIF.class
+${BUILD_PATH}MainVisualisateur.class : src/MainVisualisateur.java ${BUILD_PATH}LecteurFichierPIF.class ${BUILD_PATH}FenetreVisualisateur.class
 	${JC} ${JCFLAGS} src/MainVisualisateur.java
 
 ${BUILD_PATH}LecteurFichierPIF.class : src/LecteurFichierPIF.java ${BUILD_PATH}EntreeDeTableCanonique.class
 	${JC} ${JCFLAGS} src/LecteurFichierPIF.java
+
+${BUILD_PATH}FenetreVisualisateur.class : src/FenetreVisualisateur.java
+	${JC} ${JCFLAGS} src/FenetreVisualisateur.java
 
 
 ### REGLES OPTIONNELLES ###
