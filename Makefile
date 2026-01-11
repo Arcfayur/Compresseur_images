@@ -63,8 +63,11 @@ ${BUILD_PATH}MainVisualisateur.class : src/MainVisualisateur.java ${BUILD_PATH}L
 ${BUILD_PATH}LecteurFichierPIF.class : src/LecteurFichierPIF.java ${BUILD_PATH}EntreeDeTableCanonique.class
 	${JC} ${JCFLAGS} src/LecteurFichierPIF.java
 
-${BUILD_PATH}FenetreVisualisateur.class : src/FenetreVisualisateur.java
-	${JC} ${JCFLAGS} src/FenetreVisualisateur.java
+${BUILD_PATH}FenetreVisualisateur.class ControleurFenetreVisualisateur.class: src/FenetreVisualisateur.java src/ControleurFenetreVisualisateur.java ${BUILD_PATH}JImagePIF.class
+	${JC} ${JCFLAGS} src/FenetreVisualisateur.java src/ControleurFenetreVisualisateur.java
+
+${BUILD_PATH}JImagePIF.class : src/JImagePIF.java
+	${JC} ${JCFLAGS} src/JImagePIF.java
 
 
 ### REGLES OPTIONNELLES ###
