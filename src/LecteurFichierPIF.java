@@ -12,8 +12,21 @@ import java.util.Map;
 import java.awt.Color;
 import java.nio.Buffer;
 
+
+/***
+ * Classe permettant de lire un fichier au format PIF et de reconstituer l'image originale.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class LecteurFichierPIF {
 
+    /***
+     * Méthode statique qui lit un fichier PIF et en reconstitue l'image.
+     * 
+     * @param nomFichier le nom du fichier PIF à lire
+     * @return l'image reconstituée
+     */
     public static BufferedImage lireFichierPIF(String nomFichier) {
 
         BufferedImage image = null;
@@ -25,6 +38,7 @@ public class LecteurFichierPIF {
             DataInputStream flux = new DataInputStream(new FileInputStream(nomFichier));
 
             try {
+                // on lit d'abord la largeur et la hauteur de l'image
                 short largeur = flux.readShort();
                 short hauteur = flux.readShort();
 
@@ -32,6 +46,7 @@ public class LecteurFichierPIF {
                 byte[] longueursVert = new byte[256];
                 byte[] longueursBleu = new byte[256];
 
+                // on lit les tables de longueurs de codes canoniques pour chaque composante
                 for (int i = 0; i < 256; i++) {
                     longueursRouge[i] = flux.readByte();
                 }
@@ -46,12 +61,12 @@ public class LecteurFichierPIF {
 
                 image = new BufferedImage(largeur, hauteur, BufferedImage.TYPE_INT_RGB);
 
-                // reconstitution des tables de codes canoniques
+                // on reconstitue les tables de codes canoniques
                 Map<String, Integer> tableRouge = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursRouge);
                 Map<String, Integer> tableVert = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursVert);
                 Map<String, Integer> tableBleu = LecteurFichierPIF.reconstruireTableCodesCanonique(longueursBleu);
 
-                byte[] tamponComplet = new byte[100000]; // On lit par blocs de 100000 octets
+                byte[] tamponComplet = new byte[100000]; // on lit par blocs de 100000 octets
                 int tailleTampon = flux.read(tamponComplet); 
                 int indiceTampon = 0;  
                 int bitsRestants = 8;
@@ -107,6 +122,13 @@ public class LecteurFichierPIF {
     
     }
 
+
+    /***
+     * Méthode privée qui reconstitue une table de codes canoniques à partir d'un tableau de longueurs de codes.
+     * 
+     * @param longueurs le tableau des longueurs de codes
+     * @return la table de codes canoniques
+     */
     private static Map<String, Integer> reconstruireTableCodesCanonique(byte[] longueurs) {
         Map<String, Integer> table = new HashMap<>();
         

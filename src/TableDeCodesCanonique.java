@@ -4,13 +4,33 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+
+/***
+ * Classe représentant une table de codes canoniques de Huffman.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class TableDeCodesCanonique {
 
 
+	/***
+	 * La table de codes originale
+	 */
 	private TableDeCodes tableOriginale;
+
+	/***
+	 * La table de codes canoniques
+	 */
 	private EntreeDeTableCanonique[] tableCanonique;
 
 
+
+	/***
+	 * Constructeur qui crée la table de codes canoniques à partir d'une table de codes initiale.
+	 * 
+	 * @param tableOriginale la table de codes initiale
+	 */
 	public TableDeCodesCanonique(TableDeCodes tableOriginale) {
 		this.tableOriginale = tableOriginale;
 		this.tableCanonique = new EntreeDeTableCanonique[this.tableOriginale.getTable().size()];
@@ -31,6 +51,9 @@ public class TableDeCodesCanonique {
 	}
 
 
+	/***
+	 * Trie la table de codes canoniques par longueur de code.
+	 */
 	private void triParLongueurCode() {
 		// Tri par sélection 
 		int indiceMinimum;
@@ -47,6 +70,10 @@ public class TableDeCodesCanonique {
 		}
 	}
 
+
+	/***
+	 * Trie la table de codes canoniques par valeur croissante pour les codes de même longueur.
+	 */
 	private void triParValeur() {
 		// On stocke les indices du tableau à partir desquels la longueur du code augmente
 		List<Integer> indices = new ArrayList<>();	
@@ -66,12 +93,20 @@ public class TableDeCodesCanonique {
 		Arrays.sort(this.tableCanonique, indices.get(indices.size()-1), this.tableCanonique.length);
 	}
 
+
+	/***
+	 * Trie la table de codes canoniques par longueur de code puis par valeur croissante.
+	 */
 	private void trier() {
 		this.triParLongueurCode();
 		this.triParValeur();
 
 	}
 
+
+	/***
+	 * Affecte de nouveaux codes binaires canoniques à la table de codes.
+	 */
 	private void affecterNouveauxCodes() {
 		int code = 0;
 		int longueurPrecedente = this.tableCanonique[0].getCode().length();
@@ -94,10 +129,22 @@ public class TableDeCodesCanonique {
 		}
 	}
 
+
+	/***
+	 * Renvoie la table de codes canoniques sous forme de tableau d'entrées.
+	 * 
+	 * @return la table de codes canoniques
+	 */
 	public EntreeDeTableCanonique[] getCodesCanoniques() {
 		return this.tableCanonique;
 	}
 
+
+	/***
+	 * Renvoie la table de codes canoniques sous forme de tableau de chaines de caractères.
+	 * 
+	 * @return la table de codes canoniques
+	 */
 	public String[] getCodesCanoniquesString() {
 		String[] aRenvoyer = new String[256];
 		Arrays.fill(aRenvoyer, "0");

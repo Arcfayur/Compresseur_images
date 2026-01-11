@@ -1,17 +1,37 @@
 package fr.iutfbleau.PIF;
-import java.util.Arrays;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
+import java.util.Arrays;
 
 
+/***
+ * Classe représentant une table de fréquences pour chaque composante RGB d'une image.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class TableDeFrequences {
 
-
+	/***
+	 * Table de fréquences rouge
+	 */
 	private int[] frequencesRouge;
+
+	/***
+	 * Table de fréquences verte
+	 */
 	private int[] frequencesVert;
+
+	/***
+	 * Table de fréquences bleue
+	 */
 	private int[] frequencesBleu;
 
 
+
+	/***
+	 * Constructeur qui initialise les tables de fréquences à zéro.
+	 */
 	public TableDeFrequences() {
 		this.frequencesRouge = new int[256];
 		this.frequencesVert = new int[256];
@@ -23,6 +43,11 @@ public class TableDeFrequences {
 	}
 	
 
+	/***
+	 * Constructeur qui remplit les tables de fréquences à partir d'une image.
+	 * 
+	 * @param image l'image à analyser
+	 */
 	public TableDeFrequences(BufferedImage image) {
 		this.frequencesRouge = new int[256];
 		this.frequencesVert = new int[256];
@@ -46,6 +71,11 @@ public class TableDeFrequences {
 	}
 
 
+	/***
+	 * Renvoie une représentation textuelle de la table de fréquences.
+	 * 
+	 * @return une chaîne de caractères représentant la table de fréquences
+	 */
 	public String toString() {
 		String aRenvoyer = "";
 
@@ -85,16 +115,31 @@ public class TableDeFrequences {
 	}
 
 
+	/***
+	 * Renvoie la table de fréquences rouge.
+	 * 
+	 * @return la table de fréquences rouge
+	 */
 	public int[] getTableDeFrequencesRouge() {
 		return this.frequencesRouge;
 	}
 
 
+	/***
+	 * Renvoie la table de fréquences verte.
+	 * 
+	 * @return la table de fréquences verte
+	 */
 	public int[] getTableDeFrequencesVert() {
 		return this.frequencesVert;
 	}
 
 
+	/***
+	 * Renvoie la table de fréquences bleue.
+	 * 
+	 * @return la table de fréquences bleue
+	 */
 	public int[] getTableDeFrequencesBleu() {
 		return this.frequencesBleu;
 	}

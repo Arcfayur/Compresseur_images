@@ -11,9 +11,23 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 
-
+/***
+ * Classe permettant de créer un fichier au format PIF à partir d'une image et de tables de codes canoniques.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class CreateurFichierPIF {
 
+    /***
+     * Méthode statique qui crée un fichier PIF à partir d'une image et de tables de codes canoniques.
+     * 
+     * @param nomFichier le nom du fichier image à convertir
+     * @param tableRougeCanonique la table de codes canoniques pour la composante rouge
+     * @param tableVertCanonique la table de codes canoniques pour la composante verte
+     * @param tableBleuCanonique la table de codes canoniques pour la composante bleue
+     * @param sortie le nom du fichier de sortie
+     */
     public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRougeCanonique, TableDeCodesCanonique tableVertCanonique, TableDeCodesCanonique tableBleuCanonique, String sortie) {
         
         BufferedImage image = null;
@@ -34,7 +48,6 @@ public class CreateurFichierPIF {
 
         try {
             File fichier = new File(sortie);
-            System.out.println(fichier.getAbsolutePath().split("\\.")[0] + ".pif");
             DataOutputStream flux = new DataOutputStream(new FileOutputStream(fichier.getPath().split("\\.")[0] + ".pif"));
 
 
@@ -169,12 +182,20 @@ public class CreateurFichierPIF {
     }
 
 
+    /***
+     * Méthode statique qui ouvre une fenêtre de dialogue pour choisir le nom du fichier de sortie PIF, puis crée le fichier.
+     * 
+     * @param nomFichier le nom du fichier image à convertir
+     * @param tableRouge la table de codes canoniques pour la composante rouge
+     * @param tableVert la table de codes canoniques pour la composante verte
+     * @param tableBleu la table de codes canoniques pour la composante bleue
+     * @param fenetre la fenêtre parente pour afficher la boîte de dialogue
+     */
     public static void creerFichierPIF(String nomFichier, TableDeCodesCanonique tableRouge, TableDeCodesCanonique tableVert, TableDeCodesCanonique tableBleu, FenetreConvertisseur fenetre) {
         JFileChooser choixSortie = new JFileChooser();
         int sortie = choixSortie.showOpenDialog(fenetre); 
 
         if (sortie == JFileChooser.APPROVE_OPTION) {
-            System.out.println(choixSortie.getSelectedFile().getAbsolutePath());
             CreateurFichierPIF.creerFichierPIF(nomFichier, tableRouge, tableVert, tableBleu, choixSortie.getSelectedFile().getPath());
         }
     }

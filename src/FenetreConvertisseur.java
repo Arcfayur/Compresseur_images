@@ -8,8 +8,23 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+
+/***
+ * Classe représentant une fenêtre permettant de consulter les tables de fréquences, de codes initiaux et de codes canoniques
+ * pour chaque composante RGB d'une image et de convertir cette image en fichier .pif.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class FenetreConvertisseur extends JFrame {
 
+    /***
+     * Constructeur qui crée une fenêtre de conversion pour une image donnée. La fenêtre affiche chaque table et un bouton pour compresser l'image,
+     * ainsi qu'un affichage (réduit si besoin) de l'image à compresser.
+     * 
+     * @param nomFichier le nom du fichier d'entrée
+     * @param sortie le nom du fichier de sortie
+     */
     public FenetreConvertisseur(String nomFichier, String sortie) {
 
         if (nomFichier.equals("")) {
@@ -146,10 +161,19 @@ public class FenetreConvertisseur extends JFrame {
                 
     }
 
+
+    /***
+     * Constructeur qui ouvre une fenêtre de conversion sans qu'un fichier de sortie ne soit spécifié.
+     * 
+     * @param nomFichier le nom du fichier d'entrée
+     */
     public FenetreConvertisseur (String nomFichier) {
         this(nomFichier, null);
     }
 
+    /***
+     * Constructeur qui ouvre une fenêtre de conversion sans qu'aucun fichier d'entrée ni de sortie ne soit spécifié.
+     */
     public FenetreConvertisseur() {
         this("");
     }

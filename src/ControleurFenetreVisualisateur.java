@@ -3,82 +3,147 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
-
+/***
+ * Contrôleur pour la fenêtre du visualisateur d'images PIF. Gère le déplacement de l'image via le glisser-déposer de la souris.
+ * 
+ * @author Hicham Cherifi, Wael Atik, Lukas Simoes
+ * @version 1.0
+ */
 public class ControleurFenetreVisualisateur implements MouseListener, MouseMotionListener {
 
+
+    /***
+     * L'image PIF affichée dans la fenêtre.
+     */
     private JImagePIF imagePif;
+
+    /***
+     * Les anciennes coordonnées x de la souris lors du glisser-déposer.
+     */
     private int ancienneSourisX;
+
+    /***
+     * Les anciennes coordonnées y de la souris lors du glisser-déposer.
+     */
     private int ancienneSourisY;
 
+
+
+    /***
+     * Constructeur du contrôleur avec l'image PIF à contrôler.
+     * 
+     * @param imagePif l'image PIF à contrôler
+     */
     public ControleurFenetreVisualisateur(JImagePIF imagePif) {
         this.imagePif = imagePif;
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris est pressée. Enregistre les coordonnées initiales de la souris.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mousePressed(MouseEvent e) {
         ancienneSourisX = e.getX();
         ancienneSourisY = e.getY();
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris est déplacée avec le bouton enfoncé. Met à jour la position de l'image en fonction du déplacement de la souris.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseDragged(MouseEvent e) {
         int deplacementX = e.getX() - ancienneSourisX;
         int deplacementY = e.getY() - ancienneSourisY;
-
-        // 2. Calcul de la nouvelle position théorique
         int nouveauX = imagePif.getPosX() + deplacementX;
         int nouveauY = imagePif.getPosY() + deplacementY;
 
-        // 3. Gestion des limites (Clamping)
-        // On ne veut pas bouger si l'image est plus petite que la fenêtre (car elle est centrée)
-        // Et on ne veut pas "tirer" l'image trop loin et voir du gris.
-
-        // --- HORIZONTAL ---
+        // limites pour ne pas dépasser les bords de l'image
         if (imagePif.getWidth() < imagePif.getLargeurImage()) {
-            // Le X maximum est 0 (le bord gauche de l'image touche le bord gauche de la fenetre)
-            if (nouveauX > 0) nouveauX = 0;
+            if (nouveauX > 0) {
+                nouveauX = 0;
+            }
             
-            // Le X minimum est (largeurFenetre - largeurImage) -> bord droit contre bord droit
             int minX = imagePif.getWidth() - imagePif.getLargeurImage();
-            if (nouveauX < minX) nouveauX = minX;
+
+            if (nouveauX < minX) {
+                nouveauX = minX;
+            } 
             
             imagePif.setPosX(nouveauX);
         }
 
-        // --- VERTICAL ---
         if (imagePif.getHeight() < imagePif.getHauteurImage()) {
-            // Pareil pour Y
-            if (nouveauY > 0) nouveauY = 0;
+            if (nouveauY > 0) {
+                nouveauY = 0;
+            }
 
             int minY = imagePif.getHeight() - imagePif.getHauteurImage();
-            if (nouveauY < minY) nouveauY = minY;
+
+            if (nouveauY < minY) {
+                nouveauY = minY;
+            }
 
             imagePif.setPosY(nouveauY);
         }
 
-        // 4. Mise à jour pour la suite
         ancienneSourisX = e.getX();
         ancienneSourisY = e.getY();
 
         imagePif.repaint();
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris est relâchée. Non utilisée.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseReleased(MouseEvent e) {
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris est cliquée. Non utilisée.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseClicked(MouseEvent e) {
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris entre dans la zone de l'image. Non utilisée.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseEntered(MouseEvent e) {
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris sort de la zone de l'image. Non utilisée.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseExited(MouseEvent e) {
     }
 
+
+    /***
+     * Méthode appelée lorsque la souris est déplacée sans bouton enfoncé. Non utilisée.
+     * 
+     * @param e l'événement de la souris
+     */
     @Override
     public void mouseMoved(MouseEvent e) {
     }
